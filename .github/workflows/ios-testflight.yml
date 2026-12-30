@@ -16,13 +16,18 @@ on:
       build_number:
         description: "Build number (higher than the last upload)"
         required: true
+      mac:
+        description: "Which Mac: the Intel one has a shorter queue when GitHub is short of the others"
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-15-intel]
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac || 'macos-15' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
